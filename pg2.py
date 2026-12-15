@@ -40,3 +40,20 @@ for idx,(k,v) in enumerate(data.items()):
     elif idx>5:break
     
 print(sub_dict)
+
+
+
+"""
+Since Python 3.7+ preserves insertion order, write a one-liner using reversed() to iterate over the last 3 inserted items of a dictionary
+"""
+data = {"a": 1, "b": 2, "c": 3, "d": 4, "e": 5, "f": 6}
+for k,v in islice(reversed(data.items()),3): print(f"{k}:{v}")
+
+
+"""
+When Python reaches for k, v in islice(reversed(data.items()), 3):, it evaluates the expression after in one single time before the loop even begins, 
+so that is the reason how it prints f e d, coz
+1. reverses the whole dict
+2. checks for the 3 iterations done
+3. And Iterators have memory too
+"""
