@@ -75,8 +75,8 @@ val_losses = {
     2: 0.686,
     3: 0.687,
     4: 0.70,
-    5: 0.51,  # Drops below 0.05 here -> loop will stop after collecting epoch 5
-    6: 0.03,
+    5: 0.51,  
+    6: 0.03, #Drops below 0.05 so upto 6 it is saved
     7: 0.02
 }
 #collecting in a list, coz it said
