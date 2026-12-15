@@ -57,3 +57,33 @@ so that is the reason how it prints f e d, coz
 2. checks for the 3 iterations done
 3. And Iterators have memory too
 """
+
+
+"""
+Given a dictionary of {epoch: validation_loss}, iterate through the dictionary and stop immediately (using break) once the validation loss drops below 0.05, collecting only the epochs processed up to that point.
+"""
+#In ML, we need to stop instantly as we hit a condition(threshold) so we need condition 
+#based breakout from the loop when working with dictionary in Python
+ 
+"""
+an epoch is one complete pass of the entire training dataset through the learning algorithm
+"""
+
+# Sample dictionary of {epoch: validation_loss}
+val_losses = {
+    1: 0.386,
+    2: 0.686,
+    3: 0.687,
+    4: 0.70,
+    5: 0.51,  # Drops below 0.05 here -> loop will stop after collecting epoch 5
+    6: 0.03,
+    7: 0.02
+}
+#collecting in a list, coz it said
+processed_epochs = []
+#in the dict, val_losses, k,v = epoch,loss, so
+for epoch,loss in val_losses.items():
+    processed_epochs.append(epoch)
+    #ATQ, we needed to store the epochs upto where the condition failed, so we check later #and append first
+    if(loss<0.05):break
+print(processed_epochs)
