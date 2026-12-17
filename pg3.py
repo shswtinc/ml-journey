@@ -77,5 +77,40 @@
 #let a = {1,2,3,4,5}, b={4,5,6,7,8}
 #Union -> A | B, (a.union(b))
 #Intersection -> A & B (a.intersection(b))
-#Difference -> A - B, (a.difference(b)) = {1,2,3} b - a = {6,7,8}
+#Difference -> A - B, (a.difference(b)) = {1,2,3} b - a = {6,7,8}, FIND ELEMENTS IN A THAT ARE MISSING IN B
 #Symmetric difference -> a.symmetric_difference(b), (a^b)={1,2,3,6,7,8} dletes the common elem and returns elem in both the set
+
+#MEMBERSHIP Testing
+# numbers = {10,20,30}
+# print(20 in numbers) #True
+# print(50 not in numbers) #True
+
+#The len() on sets() returns only the number of unique elements
+#Easily iterate on the set
+# numbers = {10,20,30,40,50}
+# for num in numbers: print(num)
+#So the order of iteration is not in any particular order
+
+
+# sq = {x**2 for x in range(1,11)}
+# print(sq)
+
+# num = [1,2,3,4,5,6,7,8,9]
+# even = {x for x in num if x%2 ==0}
+# print(even) 
+
+#QUESTIONS IN COMPREHENSION
+#Use a set comprehension to get all unique tags in lowercase.
+# tags = ["Python", "ML", "python", "Data", "ml", "AI"]
+# uniq = {x.lower() for x in tags}
+# print(uniq)
+
+# scores = [0.45, 0.88, 0.92, 0.45, 0.76, 0.88, 0.30]
+# #Task: Extract unique scores strictly greater than 0.75.
+# uniq = {x for x in scores if x > 0.75}
+# print(uniq)
+
+# emails = ["alice@gmail.com", "bob@yahoo.com", "charlie@gmail.com", "dave@outlook.com"]
+# #Task: Use a set comprehension to extract all unique email domains (everything after @)
+# domains = {x.split("@")[1] for x in emails}
+# print(domains)
